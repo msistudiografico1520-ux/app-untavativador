@@ -1,0 +1,58 @@
+╔════════════════════════════════════════════════════════════════╗
+║          MAC CHANGER UniTV - COMECE AQUI                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+📱 APLICATIVO ANDROID PARA TV BOX
+
+O que faz:
+  ✓ Monitora a abertura do UniTV Free
+  ✓ Altera automaticamente os últimos 4 dígitos do MAC
+  ✓ Funciona em background com notificação
+
+═══════════════════════════════════════════════════════════════
+
+🚀 INSTALAÇÃO RÁPIDA (3 PASSOS)
+
+1. COMPILAR O APK
+   cd android-app
+   ./gradlew assembleDebug
+
+2. INSTALAR NA TV BOX
+   adb install app/build/outputs/apk/debug/app-debug.apk
+
+3. USAR O APP
+   - Abra "MAC Changer UniTV" na TV Box
+   - Insira seu MAC atual
+   - Clique em "Iniciar"
+   - Abra o UniTV Free - o MAC será alterado automaticamente!
+
+═══════════════════════════════════════════════════════════════
+
+📚 DOCUMENTAÇÃO
+
+Leia os arquivos de documentação para mais detalhes:
+
+  📖 DOCUMENTACAO.md    - Guia técnico completo
+  ⚡ GUIA_RAPIDO.md     - Instruções rápidas
+  📋 README.md          - Visão geral do projeto
+
+═══════════════════════════════════════════════════════════════
+
+📋 REQUISITOS
+
+  ✓ TV Box Android 5.0 ou superior
+  ✓ Acesso root na TV Box (obrigatório)
+  ✓ UniTV Free instalado
+  ✓ Android Studio ou Gradle (para compilar)
+
+═══════════════════════════════════════════════════════════════
+
+❓ DÚVIDAS?
+
+Consulte a seção "Solução de Problemas" em DOCUMENTACAO.md
+ou execute os comandos em GUIA_RAPIDO.md
+
+═══════════════════════════════════════════════════════════════
+
+Desenvolvido com ❤️ por Manus AI
+Versão 1.0 - Outubro 2025

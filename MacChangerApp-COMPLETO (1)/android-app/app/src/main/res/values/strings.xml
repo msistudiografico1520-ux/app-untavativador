@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAC Changer UniTV</string>
+    <string name="info_text">Este aplicativo monitora a abertura do UniTV Free e altera automaticamente os últimos 4 dígitos do endereço MAC.\n\nRequer acesso root para funcionar.</string>
+</resources>
+

@@ -1,0 +1,101 @@
+╔════════════════════════════════════════════════════════════════╗
+║          MAC CHANGER UniTV - GUIA DE INSTALAÇÃO                ║
+║                    LEIA ISTO PRIMEIRO!                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+🎯 O QUE É ESTE PROJETO?
+
+Um aplicativo Android que monitora a abertura do UniTV Free e 
+altera automaticamente os últimos 4 dígitos do endereço MAC de 
+forma aleatória.
+
+═══════════════════════════════════════════════════════════════
+
+📋 REQUISITOS
+
+✓ TV Box Android 5.0 ou superior
+✓ Acesso ROOT na TV Box (OBRIGATÓRIO)
+✓ UniTV Free instalado
+✓ Computador com Android Studio ou Gradle
+
+═══════════════════════════════════════════════════════════════
+
+🚀 COMO INSTALAR (3 OPÇÕES)
+
+OPÇÃO 1: COMPILAR COM ANDROID STUDIO (Recomendado)
+────────────────────────────────────────────────────
+1. Instale Android Studio: https://developer.android.com/studio
+2. Abra o projeto em Android Studio
+3. Clique em "Build" > "Build APK"
+4. Instale na TV Box: adb install app-debug.apk
+
+OPÇÃO 2: COMPILAR COM GRADLE (Terminal)
+────────────────────────────────────────
+1. Abra o terminal na pasta do projeto
+2. Execute: cd android-app
+3. Execute: ./gradlew assembleDebug
+4. O APK será gerado em: app/build/outputs/apk/debug/app-debug.apk
+5. Instale: adb install app/build/outputs/apk/debug/app-debug.apk
+
+OPÇÃO 3: USAR GITHUB ACTIONS (Automático)
+──────────────────────────────────────────
+1. Faça upload do projeto para GitHub
+2. Vá para a aba "Actions"
+3. Clique em "Build APK"
+4. Clique em "Run workflow"
+5. Aguarde 2-5 minutos
+6. Baixe o APK em "Artifacts"
+7. Instale: adb install app-debug.apk
+
+═══════════════════════════════════════════════════════════════
+
+📁 ESTRUTURA DO PROJETO
+
+MacChangerApp/
+├── android-app/              ← Código-fonte do aplicativo
+│   ├── app/
+│   │   ├── src/main/
+│   │   │   ├── java/         ← Código Java
+│   │   │   └── res/          ← Recursos (layouts, strings, etc)
+│   │   └── build.gradle      ← Configuração do módulo
+│   ├── build.gradle          ← Configuração raiz
+│   ├── settings.gradle       ← Módulos
+│   └── gradlew              ← Script Gradle
+├── .github/workflows/        ← Configuração GitHub Actions
+├── DOCUMENTACAO.md           ← Guia técnico completo
+├── GUIA_RAPIDO.md           ← Instruções rápidas
+├── README.md                ← Visão geral
+└── LEIA_PRIMEIRO.txt        ← Este arquivo
+
+═══════════════════════════════════════════════════════════════
+
+🔧 COMO USAR O APLICATIVO
+
+1. Abra o aplicativo "MAC Changer UniTV" na TV Box
+2. Insira seu endereço MAC atual (ex: 9c:00:d3:d9:c4:21)
+3. Clique em "Iniciar"
+4. Abra o UniTV Free
+5. O MAC será alterado automaticamente!
+
+═══════════════════════════════════════════════════════════════
+
+❓ DÚVIDAS?
+
+Consulte:
+- DOCUMENTACAO.md (guia técnico completo)
+- GUIA_RAPIDO.md (instruções rápidas)
+- README.md (visão geral do projeto)
+
+═══════════════════════════════════════════════════════════════
+
+✅ PRÓXIMOS PASSOS
+
+1. Escolha uma das 3 opções de compilação acima
+2. Compile o APK
+3. Instale na TV Box
+4. Use o aplicativo!
+
+═══════════════════════════════════════════════════════════════
+
+Desenvolvido por Manus AI
+Versão 1.0 - Outubro 2025

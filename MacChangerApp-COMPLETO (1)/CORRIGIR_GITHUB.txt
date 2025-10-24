@@ -1,0 +1,100 @@
+╔════════════════════════════════════════════════════════════════╗
+║     COMO CORRIGIR O ERRO NO GITHUB E COMPILAR O APK            ║
+╚════════════════════════════════════════════════════════════════╝
+
+O arquivo de workflow tinha um erro. Aqui está como corrigir:
+
+═══════════════════════════════════════════════════════════════
+
+OPÇÃO 1: FORMA RÁPIDA (Recomendado)
+
+1. Baixe o novo arquivo ZIP (MacChangerApp-GitHub-Ready.zip)
+2. Descompacte em uma pasta
+3. Vá para a pasta .github/workflows/
+4. Copie o arquivo "build-apk.yml"
+5. Vá para seu repositório GitHub
+6. Navegue até .github/workflows/
+7. Clique em "build-apk.yml"
+8. Clique no ícone de edição (lápis)
+9. Selecione TUDO (Ctrl+A)
+10. Apague e cole o conteúdo do arquivo corrigido
+11. Clique em "Commit changes"
+
+═══════════════════════════════════════════════════════════════
+
+OPÇÃO 2: FORMA MANUAL
+
+1. Vá para seu repositório no GitHub
+2. Clique em ".github/workflows/build-apk.yml"
+3. Clique no ícone de edição (lápis)
+4. Substitua o conteúdo por:
+
+---
+
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        cache: gradle
+    
+    - name: Grant execute permission for gradlew
+      run: chmod +x android-app/gradlew
+    
+    - name: Build APK with Gradle
+      run: |
+        cd android-app
+        ./gradlew assembleDebug
+    
+    - name: Upload APK to artifacts
+      if: success()
+      uses: actions/upload-artifact@v3
+      with:
+        name: app-debug
+        path: android-app/app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 30
+    
+    - name: Create Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: android-app/app/build/outputs/apk/debug/app-debug.apk
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+---
+
+5. Clique em "Commit changes"
+
+═══════════════════════════════════════════════════════════════
+
+PRÓXIMOS PASSOS:
+
+1. Após fazer o commit, vá para a aba "Actions"
+2. Clique em "Build APK"
+3. Aguarde 2-5 minutos
+4. Quando terminar, clique em "Artifacts"
+5. Baixe "app-debug"
+6. Descompacte e instale na TV Box:
+   adb install app-debug.apk
+
+═══════════════════════════════════════════════════════════════
+
+Desenvolvido por Manus AI
